@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/xterm/xterm.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/xterm/xterm.js"></script>
+  <script defer src="/static/addon-fit/addon-fit.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body class="terminal-page">
+  <header class="topbar">
+    <div class="topbar-identity">
+      <div class="mini-brand" aria-hidden="true">&gt;_</div>
+      <div>
+        <strong>{{.Username}}@{{.Hostname}}</strong>
+        <span>{{.Shell}} · xterm-256color</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="connection-status" class="connection-status" data-state="connecting" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="connection-label">Connecting</span>
+      </div>
+      <button id="reconnect" class="secondary-button" type="button" hidden>Reconnect</button>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <button class="secondary-button" type="submit">Sign out</button>
+      </form>
+    </div>
+  </header>
+  <main class="terminal-frame">
+    <div class="terminal-titlebar">
+      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span>{{.Username}}@{{.Hostname}}</span>
+      <span class="secure-label">Authenticated session</span>
+    </div>
+    <div id="terminal" aria-label="Terminal"></div>
+    <div id="terminal-message" class="terminal-message" role="status" aria-live="polite" hidden></div>
+  </main>
+  <footer class="statusbar">
+    <span>UTF-8</span>
+    <span id="dimensions">80 × 24</span>
+    <span>webterm {{.Version}}</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+webterm
+dist/
+.DS_Store
+*.test

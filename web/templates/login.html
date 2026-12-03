@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand-mark" aria-hidden="true">&gt;_</div>
+    <p class="eyebrow">WEBTERM</p>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to open a terminal on <strong>{{.Hostname}}</strong>.</p>
+    {{if .Error}}<div class="alert" role="alert">{{.Error}}</div>{{end}}
+    <form method="post" action="/login">
+      <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus>
+      <button class="primary-button" type="submit">Open terminal <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="login-note">Authorized users only. Terminal activity runs as the server’s user.</p>
+  </main>
+</body>
+</html>
